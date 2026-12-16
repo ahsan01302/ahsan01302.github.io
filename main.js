@@ -231,6 +231,7 @@
     ["Managed end-to-end QA (quality assurance) on a CodeX project with 240+ test cases before deployment: helped define the test plan, broke requirements into test scenarios and step-by-step test cases, organised test suites and kept a requirements traceability matrix (RTM) for full coverage.", "projects"],
     ["QA execution: integration testing across services, end-to-end E2E testing of user workflows and coordinating user acceptance testing (UAT) before release, while developers owned unit testing.", "projects"],
     ["On every build: smoke testing for stability, sanity testing for targeted fixes and regression testing; monitored test coverage and worked to remove flaky tests from the pipeline. Mostly black-box testing, with white-box testing where logic needed it.", "projects"],
+    ["AI-assisted QA with Claude: used Claude to turn requirements into test cases, write integration and end-to-end test scripts, draft bug reports and review the traceability matrix and test suites for coverage gaps.", "projects"],
     ["Defect management: logged bugs with severity and priority and tracked them through the full bug lifecycle to closure, covering verification against specs and validation of user needs.", "projects"],
     ["Based in Islamabad, Pakistan. Open to remote, hybrid and onsite roles in AI, LLM, automation and backend engineering.", "contact"],
     ["Resume: a two-page PDF you can download from the top of this page and the contact section.", "contact"],
