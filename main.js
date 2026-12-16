@@ -35,7 +35,7 @@
   [".cv-grid i", ".bars i"].forEach((sel) => $$(".proj").forEach((p) => $$(sel, p).forEach((el, i) => el.style.setProperty("--i", i))));
   $$(".proj").forEach((p) => $$(".cover-flow i, .cover-graph i", p).forEach((el, i) => el.style.setProperty("--i", i)));
 
-  const groups = [".hl", ".eyebrow", ".sec h2", ".acc details", ".inv", ".job", ".filters", ".proj", ".sk", ".ask", ".contact__info", ".form"];
+  const groups = [".hl", ".eyebrow", ".sec h2", ".ex", ".demo__txt", ".inv", ".job", ".filters", ".proj", ".ms", ".cta", ".sk", ".ask", ".contact__info", ".form"];
   groups.forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--d", Math.min(i, 5)); }));
   const onReveal = (el) => { el.classList.add("is-in"); $$("[data-count]", el).forEach(countUp); };
   let io = null;
@@ -55,13 +55,40 @@
     });
   }));
 
+  /* ---------- milestones: arrow buttons scroll one card ---------- */
+  const track = $("#msTrack"), prev = $("#msPrev"), next = $("#msNext");
+  const msUpdate = () => {
+    const max = track.scrollWidth - track.clientWidth - 2;
+    prev.disabled = track.scrollLeft <= 2; next.disabled = track.scrollLeft >= max;
+  };
+  let msIdx = 0;
+  const msStep = (dir) => {
+    const cards = $$(".ms", track);
+    const step = cards[1].offsetLeft - cards[0].offsetLeft;
+    const last = Math.round((track.scrollWidth - track.clientWidth) / step);
+    msIdx = Math.max(0, Math.min(last, msIdx + dir));
+    track.scrollTo({ left: msIdx * step, behavior: reduce ? "auto" : "smooth" });
+  };
+  prev.addEventListener("click", () => msStep(-1));
+  next.addEventListener("click", () => msStep(1));
+  track.addEventListener("scroll", msUpdate, { passive: true });
+  const msSync = () => { const c = $$(".ms", track); msIdx = Math.round(track.scrollLeft / (c[1].offsetLeft - c[0].offsetLeft)); };
+  track.addEventListener("scrollend", msSync); track.addEventListener("touchend", () => setTimeout(msSync, 400), { passive: true });
+  track.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); msStep(1); } if (e.key === "ArrowLeft") { e.preventDefault(); msStep(-1); } });
+  addEventListener("resize", msUpdate); msUpdate();
+
   /* ---------- pill nav: active section ---------- */
   const links = new Map($$(".pill nav a").map((a) => [a.getAttribute("href").slice(1), a]));
   if ("IntersectionObserver" in window) {
     const nav = new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting) links.forEach((a, id) => a.classList.toggle("is-on", id === en.target.id));
+      const id = en.target.id === "milestones" ? "projects" : en.target.id;
+      if (!en.isIntersecting) return;
+      links.forEach((a, k) => a.classList.toggle("is-on", k === id));
+      const on = links.get(id), bar = on && on.parentElement;
+      if (bar && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
     }), { rootMargin: "-40% 0px -55% 0px" });
     links.forEach((_, id) => { const s = document.getElementById(id); if (s) nav.observe(s); });
+    const msSec = document.getElementById("milestones"); if (msSec) nav.observe(msSec);
   }
 
   /* ---------- demo: log agent investigation replay ---------- */
@@ -201,10 +228,12 @@
     ["Data engineering and automation: MySQL, ETL pipelines, Pandas, NumPy, OpenPyXL, PyPDF2, Power BI with DAX, PyAutoGUI, OpenCV, PyQt5.", "skills"],
     ["Spoken languages: English (professional), Urdu and Punjabi.", "skills"],
     ["Based in Islamabad, Pakistan. Open to remote, hybrid and onsite roles in AI, LLM, automation and backend engineering.", "contact"],
+    ["Resume: a two-page PDF you can download from the top of this page and the contact section.", "contact"],
+    ["Mentors engineers on three AI and automation projects and leads ImpairmentIQ at CodeX.", "milestones"],
   ];
-  const LABEL = { experience: "Experience", projects: "Projects", skills: "Skills", contact: "Contact" };
+  const LABEL = { experience: "Experience", projects: "Projects", milestones: "Milestones", skills: "Skills", contact: "Contact" };
   const STOP = new Set("a an and are as at be been by can did do does for from has have he him his how i in is it its of on or so that the their them they this to was what when where which who why will with you your about any ever know used use using worked work experience much many tell me there skill skills looking try".split(" "));
-  const ALIAS = { cicd: ["ci", "cd"], llms: ["llm"], tests: ["test"], testing: ["test"], automated: ["automation"], automate: ["automation"], e2e: ["end", "test"], k8s: ["kubernetes"], gpt: ["openai"], chatgpt: ["openai"], anthropic: ["claude"], js: ["javascript"], rpa: ["automation"], evaluate: ["evaluation"], evals: ["evaluation"], eval: ["evaluation"] };
+  const ALIAS = { cicd: ["ci", "cd"], cv: ["resume"], resum: ["resume"], llms: ["llm"], tests: ["test"], testing: ["test"], automated: ["automation"], automate: ["automation"], e2e: ["end", "test"], k8s: ["kubernetes"], gpt: ["openai"], chatgpt: ["openai"], anthropic: ["claude"], js: ["javascript"], rpa: ["automation"], evaluate: ["evaluation"], evals: ["evaluation"], eval: ["evaluation"] };
   const stem = (w) => (w.length > 4 ? w.replace(/(ings|ing|ies|ed|es|s)$/, (m) => (m === "ies" ? "y" : "")) : w);
   const tok = (s) => s.toLowerCase().replace(/ci\/cd/g, "cicd").split(/[^a-z0-9#@.]+/).map((w) => w.replace(/^\.+|\.+$/g, "")).filter((w) => w && !STOP.has(w)).flatMap((w) => ALIAS[w] || [w]).map(stem);
   const D = DOCS.map(([t]) => tok(t));

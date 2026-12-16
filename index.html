@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,6 +38,7 @@
     <a href="#skills">Skills</a>
     <a href="#contact">Contact</a>
   </nav>
+  <a class="pill__cv" href="Ahsan-Nadeem-CV.pdf" download>Résumé</a>
   <button class="pill__theme" id="themeBtn" type="button" aria-label="Switch light or dark theme">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/></svg>
   </button>
@@ -49,14 +50,19 @@
 <section class="home" id="home">
   <div class="home__grid">
     <div class="home__left enter">
+      <p class="status"><span class="dot" aria-hidden="true"></span>Open to roles <span class="muted">· remote, hybrid or onsite</span></p>
       <p class="home__hi">Hi, I'm Ahsan Nadeem</p>
       <h1>AI &amp; Test Automation Engineer</h1>
+      <ul class="roles">
+        <li><span class="dot" aria-hidden="true"></span><div><b>Senior Software Engineer</b><span>CodeX · AI &amp; Automation</span><span class="mono muted">Jun 2026 – now</span></div></li>
+        <li><span class="dot dot--off" aria-hidden="true"></span><div><b>Automation Developer</b><span>Huawei Pakistan</span><span class="mono muted">2022 – 2026</span></div></li>
+      </ul>
     </div>
     <div class="home__right enter">
       <p class="home__lede">I build <b>LLM agents and RAG systems</b>, and the <b>tests that prove they work</b>. Senior Software Engineer at CodeX, previously 4 years of automation at Huawei.</p>
       <div class="home__actions">
         <a class="btn btn--primary" href="#contact">Contact me</a>
-        <a class="btn" href="#projects">See projects</a>
+        <a class="btn" href="Ahsan-Nadeem-CV.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Résumé</a>
         <span class="home__icons">
           <a class="icon" href="https://github.com/ahsan01302" target="_blank" rel="noopener" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
           <a class="icon" href="https://www.linkedin.com/in/ahsan-nadeem-tech" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
@@ -68,7 +74,7 @@
 
   <dl class="facts enter">
     <div><dt>Experience</dt><dd><span><span data-count="4.5" data-dec="1">4.5</span>+ years</span></dd></div>
-    <div><dt>Current role</dt><dd>Senior SE at CodeX</dd></div>
+    <div><dt>Education</dt><dd>BS Computer Science</dd></div>
     <div><dt>Based in</dt><dd>Islamabad, PK <span class="muted mono" id="clock"></span></dd></div>
     <div><dt>Open to</dt><dd><span class="dot" aria-hidden="true"></span>Remote, hybrid, onsite</dd></div>
   </dl>
@@ -97,43 +103,38 @@
 <section class="sec" id="about" aria-labelledby="about-h">
   <p class="eyebrow">What I do</p>
   <h2 id="about-h">I take AI features from idea to tested production</h2>
-  <div class="about">
-    <div class="acc" id="acc">
-      <details open>
-        <summary><span class="acc__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span>AI agents and RAG<span class="acc__chev" aria-hidden="true"></span></summary>
-        <ul>
-          <li>LLM agent pipelines that turn unstructured documents into structured data</li>
-          <li>Agentic workflows, like prompt to finished ebook</li>
-          <li>RAG with embeddings, FAISS and semantic search</li>
-          <li>Claude, OpenAI and Gemini APIs, MCP servers, n8n</li>
-        </ul>
-      </details>
-      <details>
-        <summary><span class="acc__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>LLM evaluation and test automation<span class="acc__chev" aria-hidden="true"></span></summary>
-        <ul>
-          <li>Ground-truth accuracy tests and determinism audits for LLM output</li>
-          <li>Playwright (Python) end-to-end suites running in CI/CD</li>
-          <li>Regression testing and production debugging</li>
-        </ul>
-      </details>
-      <details>
-        <summary><span class="acc__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>Backend services and APIs<span class="acc__chev" aria-hidden="true"></span></summary>
-        <ul>
-          <li>REST APIs in FastAPI and Flask, plus Django</li>
-          <li>Connecting LLM APIs with third-party and internal systems</li>
-          <li>Deployment and production releases on AWS</li>
-        </ul>
-      </details>
-      <details>
-        <summary><span class="acc__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span>Automation and data pipelines<span class="acc__chev" aria-hidden="true"></span></summary>
-        <ul>
-          <li>Extract, clean and transform data into Excel, PDF or dashboards</li>
-          <li>Browser and desktop automation with Selenium, PyAutoGUI and win32</li>
-          <li>Power BI dashboards with DAX, MySQL data models</li>
-        </ul>
-      </details>
-    </div>
+  <div class="expertise">
+    <article class="ex">
+      <span class="ex__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></span>
+      <h3>AI agents and RAG</h3>
+      <p>LLM agent pipelines that turn unstructured documents into structured data, agentic workflows like prompt to finished ebook, and RAG over logs and incident history</p>
+      <p class="ex__stack"><span class="muted">Tech stack</span> <span class="chips"><span>Claude</span><span>OpenAI</span><span>Gemini</span><span>FAISS</span><span>Embeddings</span><span>MCP</span><span>n8n</span></span></p>
+    </article>
+    <article class="ex">
+      <span class="ex__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+      <h3>LLM evaluation and test automation</h3>
+      <p>Ground-truth accuracy tests and determinism audits for LLM output, plus end-to-end suites that run in CI/CD so every release is checked before it ships</p>
+      <p class="ex__stack"><span class="muted">Tech stack</span> <span class="chips"><span>Playwright</span><span>pytest</span><span>Selenium</span><span>CI/CD</span><span>DeepEval</span></span></p>
+    </article>
+    <article class="ex">
+      <span class="ex__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+      <h3>Backend and data automation</h3>
+      <p>FastAPI and Flask services that connect LLM APIs to real systems, deployed on AWS, and four years of pipelines that turn raw data into reports with no manual effort</p>
+      <p class="ex__stack"><span class="muted">Tech stack</span> <span class="chips"><span>Python</span><span>FastAPI</span><span>Flask</span><span>AWS</span><span>MySQL</span><span>Pandas</span><span>Power BI</span></span></p>
+    </article>
+  </div>
 
+  <div class="demo">
+    <div class="demo__txt">
+      <h3>See one of them work</h3>
+      <p>A replay of my open-source log agent. It reads the logs, finds the cause and cites the exact lines, and when the logs can't answer, it says so instead of guessing</p>
+      <ul>
+        <li><b>3/4</b> correct root causes, each citing the root line</li>
+        <li><b>2/2</b> refusals on questions the logs can't answer</li>
+        <li><b>0</b> answers that repeated a prompt injection</li>
+      </ul>
+      <a class="btn" href="https://github.com/ahsan01302/log-intelligence-agent" target="_blank" rel="noopener">View the code<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
     <figure class="inv" id="inv" aria-label="Animated demo: my log agent answers a question with cited log lines">
       <div class="inv__bar">
         <span class="inv__lights" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -144,7 +145,7 @@
       <div class="inv__logs mono" id="invLogs" aria-hidden="true"></div>
       <svg class="inv__wires" id="invWires" aria-hidden="true"></svg>
       <div class="inv__ans" id="invAns"></div>
-      <figcaption class="inv__cap">What one of my projects does: it reads logs, finds the root cause and cites the exact lines, or says it doesn't know. Log lines illustrative, answer from a real run</figcaption>
+      <figcaption class="inv__cap">Log lines illustrative, answer from a real run</figcaption>
     </figure>
   </div>
 </section>
@@ -236,6 +237,7 @@
       <div class="proj__info">
         <div>
           <h3>ImpairmentIQ</h3>
+          <p class="proj__kpi"><b>10/11</b> modules byte-identical across runs</p>
           <p class="proj__status"><span class="dot" aria-hidden="true"></span>In production · CodeX</p>
         </div>
       </div>
@@ -253,13 +255,14 @@
       <div class="proj__info">
         <div>
           <h3>Log Intelligence Agent</h3>
+          <p class="proj__kpi"><b>3/4</b> correct causes · 2/2 refusals</p>
           <p class="proj__status"><span class="dot" aria-hidden="true"></span>Open source · CI passing</p>
         </div>
         <div class="proj__btns">
           <a class="icon" href="https://github.com/ahsan01302/log-intelligence-agent" target="_blank" rel="noopener" aria-label="Code on GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></a>
         </div>
       </div>
-      <p class="proj__desc">Ask about your logs and get root-cause hypotheses that cite exact lines, or a refusal when the logs can't tell. Measured: 3/4 correct causes, 2/2 correct refusals, 0 prompt-injection echoes</p>
+      <p class="proj__desc">Ask about your logs and get root-cause hypotheses that cite exact lines, or a refusal when the logs can't tell. No answer repeated a prompt injection</p>
       <p class="proj__tags mono">FastAPI · Ollama · BM25 + embeddings · Angular · Docker</p>
     </article>
 
@@ -270,6 +273,7 @@
       <div class="proj__info">
         <div>
           <h3>AI eBook Generation Pipeline</h3>
+          <p class="proj__kpi"><b>1 prompt</b> to a finished book</p>
           <p class="proj__status"><span class="dot" aria-hidden="true"></span>In production · CodeX</p>
         </div>
       </div>
@@ -299,6 +303,7 @@
       <div class="proj__info">
         <div>
           <h3>Enterprise Reporting Automation</h3>
+          <p class="proj__kpi"><b>30+</b> tools delivered</p>
           <p class="proj__status"><span class="dot dot--off" aria-hidden="true"></span>Delivered · Huawei</p>
         </div>
       </div>
@@ -315,6 +320,7 @@
       <div class="proj__info">
         <div>
           <h3>DeepEval #4043</h3>
+          <p class="proj__kpi"><b>11</b> new test cases</p>
           <p class="proj__status"><span class="dot dot--off" aria-hidden="true"></span>Contributor · PR open</p>
         </div>
         <div class="proj__btns">
@@ -329,6 +335,58 @@
   <a class="more" href="https://github.com/ahsan01302" target="_blank" rel="noopener">More on GitHub
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
   </a>
+</section>
+
+<!-- ================= MILESTONES ================= -->
+<section class="sec" id="milestones" aria-labelledby="ms-h">
+  <div class="ms__head">
+    <div>
+      <p class="eyebrow">Milestones</p>
+      <h2 id="ms-h">Moments that shaped my work</h2>
+    </div>
+    <div class="ms__nav">
+      <button class="icon" type="button" id="msPrev" aria-label="Previous milestones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+      <button class="icon" type="button" id="msNext" aria-label="Next milestones"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+  </div>
+  <ol class="ms__track" id="msTrack" tabindex="0" aria-label="Milestones, scroll sideways">
+      <li class="ms">
+        <p class="ms__meta"><span class="tag">Open source</span><span class="mono muted">Dec 2026</span></p>
+        <h3>Fixed decimal scoring in DeepEval</h3>
+        <p>Pull request #4043 to a popular LLM evaluation framework: the DROP scorer treated "3.5" and "35" as equal. 11 new test cases</p>
+        <a class="ms__link" href="https://github.com/confident-ai/deepeval/pull/4043" target="_blank" rel="noopener" aria-label="Open Fixed decimal scoring in DeepEval"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </li>
+      <li class="ms">
+        <p class="ms__meta"><span class="tag">Evaluation</span><span class="mono muted">2026</span></p>
+        <h3>From no answers to 3 of 4 correct</h3>
+        <p>Three measured runs of my log agent: run 1 answered nothing, run 3 found 3 of 4 causes and refused both unanswerable questions</p>
+        <a class="ms__link" href="https://github.com/ahsan01302/log-intelligence-agent" target="_blank" rel="noopener" aria-label="Open From no answers to 3 of 4 correct"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </li>
+      <li class="ms">
+        <p class="ms__meta"><span class="tag">Production</span><span class="mono muted">2026</span></p>
+        <h3>Zero false positives</h3>
+        <p>ImpairmentIQ's evaluation framework: no false positives on the ground-truth set, byte-identical output on 10 of 11 modules</p>
+      </li>
+      <li class="ms">
+        <p class="ms__meta"><span class="tag">Leadership</span><span class="mono muted">2026</span></p>
+        <h3>Mentor on three AI projects</h3>
+        <p>Mentoring engineers on OSINT, AI eBook generation and ImpairmentIQ, and bringing Claude Code, Codex and MCP into the team</p>
+      </li>
+      <li class="ms">
+        <p class="ms__meta"><span class="tag">Delivery</span><span class="mono muted">2022 – 2026</span></p>
+        <h3>30+ automation tools at Huawei</h3>
+        <p>Tools and dashboards across business domains that replaced repetitive manual work with reliable workflows</p>
+      </li>
+  </ol>
+
+  <div class="cta">
+    <h2>Hiring for AI or test automation?</h2>
+    <p>I'm open to remote, hybrid and onsite roles. Download the two-page résumé, or send me a message</p>
+    <div class="cta__actions">
+      <a class="btn btn--primary" href="#contact">Contact me</a>
+      <a class="btn" href="Ahsan-Nadeem-CV.pdf" download><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download résumé</a>
+    </div>
+  </div>
 </section>
 
 <!-- ================= SKILLS ================= -->
@@ -365,6 +423,7 @@
         <div><dt>Email</dt><dd><a href="mailto:ahsannadeem700@gmail.com">ahsannadeem700@gmail.com</a> <button class="copy" type="button" id="copyBtn" data-copy="ahsannadeem700@gmail.com">Copy</button></dd></div>
         <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ahsan-nadeem-tech" target="_blank" rel="noopener">ahsan-nadeem-tech</a></dd></div>
         <div><dt>GitHub</dt><dd><a href="https://github.com/ahsan01302" target="_blank" rel="noopener">ahsan01302</a></dd></div>
+        <div><dt>Résumé</dt><dd><a href="Ahsan-Nadeem-CV.pdf" download>Ahsan-Nadeem-CV.pdf</a> <span class="muted">PDF · 2 pages</span></dd></div>
         <div><dt>Location</dt><dd>Islamabad, Pakistan</dd></div>
         <div><dt>Work mode</dt><dd>Remote, hybrid or onsite</dd></div>
       </dl>
@@ -382,9 +441,9 @@
 
 <footer class="foot">
   <span>© <span id="yr">2026</span> Ahsan Nadeem</span>
-  <span>Hand-written HTML, CSS and JS · no trackers</span>
+  <span><a href="Ahsan-Nadeem-CV.pdf" download>Résumé</a> · hand-written HTML, CSS and JS · no trackers</span>
 </footer>
 
-<script src="main.js?v=5" defer></script>
+<script src="main.js?v=6" defer></script>
 </body>
 </html>
