@@ -4,87 +4,239 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
-  /* ---------- clock (Asia/Karachi) ---------- */
+  /* ---------- clock, year, theme ---------- */
   const clock = $("#clock");
   const tick = () => {
-    try {
-      clock.textContent = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit" }).format(new Date()) + " PKT";
-    } catch (e) { /* leave placeholder */ }
+    try { clock.textContent = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Karachi", hour: "2-digit", minute: "2-digit" }).format(new Date()) + " PKT"; } catch (e) {}
   };
   tick(); setInterval(tick, 30000);
   $("#yr").textContent = new Date().getFullYear();
-
-  /* ---------- theme ---------- */
   $("#themeBtn").addEventListener("click", () => {
     const root = document.documentElement;
     const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    const next = cur === "light" ? "dark" : "light";
-    root.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch (e) {}
+    root.dataset.theme = cur === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
   });
 
-  /* ---------- hero: career.log tail ---------- */
-  const LOG = [
-    ["INFO", "career", "boot ahsan.nadeem env=islamabad"],
-    ["INFO", "edu", "iqra.university bs_cs=complete fyp=\"natural floor prediction\""],
-    ["DEPLOY", "backendz", "intern shipped websites stack=html,css,js"],
-    ["INFO", "huawei", "role=automation_developer start=2022-03"],
-    ["INFO", "huawei", "pipeline extract→transform→report manual_effort=0"],
-    ["INFO", "huawei", "selenium+pyautogui+win32 jobs scheduled"],
-    ["INFO", "huawei", "power_bi dashboards kpi_sources=mysql,api,excel"],
-    ["WARN", "huawei", "tools_delivered=30+ (threshold exceeded)"],
-    ["INFO", "career", "pivot automation → generative_ai"],
-    ["DEPLOY", "codex", "role=senior_software_engineer start=2026-06"],
-    ["INFO", "codex", "impairmentiq modules=11 agents=per_body_part"],
-    ["EVAL", "codex", "determinism byte_identical=10/11 runs=repeated"],
-    ["EVAL", "codex", "ground_truth false_positives=0"],
-    ["INFO", "codex", "rag faiss+embeddings over logs & incident history"],
-    ["DEPLOY", "codex", "ebook_pipeline prompt→book status=production"],
-    ["INFO", "codex", "playwright e2e wired into ci/cd projects=2"],
-    ["INFO", "oss", "log-intelligence-agent hit@5=0.75 refusals=2/2"],
-    ["EVAL", "oss", "prompt_injection repeated_claims=0"],
-    ["INFO", "oss", "deepeval pr#4043 drop decimal fix opened"],
-    ["INFO", "career", "status=open_to_work mode=remote|hybrid|onsite"],
-  ];
-  const tail = $("#tail");
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  let n = 0;
-  const stamp = (i) => {
-    const s = 9 * 3600 + i * 7;
-    const p = (x) => String(x).padStart(2, "0");
-    return `${p(Math.floor(s / 3600))}:${p(Math.floor((s % 3600) / 60))}:${p(s % 60)}`;
+  /* ---------- hero entrance: one fade and rise, small stagger ---------- */
+  $$(".enter").forEach((el, i) => setTimeout(() => el.classList.add("is-in"), reduce ? 0 : 80 + i * 120));
+
+  /* ---------- count-up for figures ---------- */
+  const countUp = (el) => {
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0);
+    if (reduce || end === 0) { el.textContent = end.toFixed(dec); return; }
+    const t0 = performance.now(), dur = 900;
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      el.textContent = (end * easeOut(t)).toFixed(dec);
+      if (t < 1) requestAnimationFrame(step);
+    };
+    el.textContent = (0).toFixed(dec);
+    requestAnimationFrame(step);
   };
-  const push = () => {
-    const [lvl, svc, msg] = LOG[n % LOG.length];
-    const li = document.createElement("li");
-    const isLast = n % LOG.length === LOG.length - 1;
-    li.innerHTML = `<span class="t">${stamp(n)}</span> <span class="L-${lvl}">${lvl.padEnd(6, " ").replace(/ /g, "&nbsp;")}</span> <span class="svc">${svc.padEnd(7, " ").replace(/ /g, "&nbsp;")}</span> <span class="${isLast ? "hl" : ""}">${esc(msg)}</span>`;
-    tail.appendChild(li);
-    while (tail.children.length > 22) tail.firstChild.remove();
-    n++;
+
+  /* ---------- reveal on scroll ---------- */
+  const groups = [".signals .sig", ".sec__head", ".ask__form", ".work .card", ".evals__main", ".runs", ".repos li", ".manifest", ".contact h2", ".contact__row"];
+  groups.forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--d", Math.min(i, 5)); }));
+  $$(".audit__grid i").forEach((el, i) => el.style.setProperty("--i", i));
+
+  const onReveal = (el) => {
+    el.classList.add("is-in");
+    $$("[data-count]", el).forEach(countUp);
+    if (el.matches(".card--lead")) $(".audit", el).classList.add("is-in");
   };
-  if (reduce) { LOG.forEach(push); }
-  else {
-    for (let i = 0; i < 6; i++) push();
-    const loop = () => { push(); setTimeout(loop, n % LOG.length === 0 ? 2600 : 650 + Math.random() * 500); };
-    setTimeout(loop, 700);
+  if ("IntersectionObserver" in window && !reduce) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { onReveal(en.target); io.unobserve(en.target); } }), { rootMargin: "0px 0px -10% 0px" });
+    $$(".rv").forEach((el) => io.observe(el));
+  } else {
+    $$(".rv").forEach(onReveal);
   }
 
-  /* ---------- trace waterfall ---------- */
-  const rows = $$(".wf__row");
+  /* ---------- career trace: playhead sweeps 2014 → now, spans grow as it passes ---------- */
+  const wf = $("#wf"), head = $(".wf__head", wf), rows = $$(".wf__row", wf);
+  const placeHead = (pct) => {
+    const track = $(".wf__track", rows[0]).getBoundingClientRect();
+    const box = $(".wf__rows", wf).getBoundingClientRect();
+    head.style.left = (track.left - box.left) + "px";
+    head.style.transform = `translateX(${(track.width * pct) / 100}px)`;
+  };
+  const runTrace = () => {
+    wf.classList.add("is-in");
+    if (getComputedStyle(head).display === "none") return;
+    head.style.transition = "none";
+    placeHead(0);
+    if (reduce) { placeHead(99.7); return; }
+    head.getBoundingClientRect();
+    head.style.transition = "transform 1.6s cubic-bezier(.22,1,.36,1)";
+    placeHead(99.7);
+  };
+  if ("IntersectionObserver" in window && !reduce) {
+    const tio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { runTrace(); tio.disconnect(); } }, { rootMargin: "0px 0px -20% 0px" });
+    tio.observe(wf);
+  } else { runTrace(); }
+  addEventListener("resize", () => { if (wf.classList.contains("is-in")) { head.style.transition = "none"; placeHead(99.7); } });
+
   const openSpan = (key, scroll) => {
     rows.forEach((r) => r.setAttribute("aria-expanded", String(r.dataset.span === key)));
-    $$("[data-span-panel]").forEach((p) => { p.hidden = p.dataset.spanPanel !== key; });
+    $$("[data-span-panel]").forEach((p) => {
+      const on = p.dataset.spanPanel === key;
+      if (on && p.hidden) { p.hidden = false; p.classList.remove("is-entering"); void p.offsetWidth; p.classList.add("is-entering"); }
+      else if (!on) p.hidden = true;
+    });
     if (scroll) $("#span-" + key).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
   };
-  rows.forEach((r) => {
-    r.setAttribute("aria-controls", "span-" + r.dataset.span);
-    r.addEventListener("click", () => openSpan(r.dataset.span, true));
-  });
+  rows.forEach((r) => { r.setAttribute("aria-controls", "span-" + r.dataset.span); r.addEventListener("click", () => openSpan(r.dataset.span, true)); });
+
+  /* ---------- hero: investigation replay ---------- */
+  // Scenario A's answer is from a real run of log-intelligence-agent on its synthetic data;
+  // the log lines are an illustrative excerpt. Scenario B shows the refusal path (2/2 in evals).
+  const SCENARIOS = [
+    {
+      q: "What is causing payment failures at checkout?",
+      lines: [
+        [638, "12:04:49", "INFO", "checkout", "POST /api/checkout 200 182ms req=7f3a"],
+        [639, "12:04:50", "INFO", "catalog", "GET /api/items?page=2 200 41ms"],
+        [640, "12:04:51", "WARN", "payments", "stripe-proxy p99 latency 2140ms, budget 800ms"],
+        [641, "12:04:52", "INFO", "auth", "token refreshed user=u_5821"],
+        [642, "12:04:53", "ERROR", "payments", "stripe-proxy call failed: upstream timeout (4/5)", 1],
+        [643, "12:04:54", "ERROR", "payments", "stripe-proxy call failed: upstream timeout (5/5)"],
+        [644, "12:04:54", "ERROR", "payments", "circuit breaker OPEN for stripe-proxy after 5 consecutive failures", 1],
+        [645, "12:04:55", "ERROR", "checkout", "POST /api/checkout 502 payment_unavailable req=81c0"],
+        [646, "12:04:56", "INFO", "search", "GET /api/search?q=desk+lamp 200 63ms"],
+        [647, "12:04:57", "ERROR", "checkout", "POST /api/checkout 502 payment_unavailable req=81d4"],
+        [648, "12:04:58", "INFO", "catalog", "GET /api/items/8812 200 22ms"],
+        [649, "12:05:24", "WARN", "payments", "circuit breaker half-open probe failed, staying OPEN", 1],
+      ],
+      answer: {
+        state: "ok", head: "answered · confidence high", model: "ollama/qwen3:4b",
+        title: "Payments circuit breaker is open",
+        body: "The logs show a circuit breaker OPEN for stripe-proxy after 5 consecutive failures",
+        cites: ["app.log:630-649"],
+      },
+    },
+    {
+      q: "What was our revenue this quarter?",
+      lines: [
+        [212, "09:12:03", "INFO", "auth", "login ok user=u_1290 method=password"],
+        [213, "09:12:04", "INFO", "catalog", "GET /api/items?page=1 200 38ms"],
+        [214, "09:12:06", "INFO", "checkout", "POST /api/cart 201 54ms req=2a91"],
+        [215, "09:12:07", "WARN", "db", "slow query 912ms on orders_by_user"],
+        [216, "09:12:09", "INFO", "search", "GET /api/search?q=chair 200 71ms"],
+        [217, "09:12:10", "INFO", "payments", "charge succeeded req=2a95 latency=310ms"],
+        [218, "09:12:12", "INFO", "worker", "email job sent template=receipt"],
+        [219, "09:12:13", "INFO", "catalog", "GET /api/items/4471 200 19ms"],
+        [220, "09:12:15", "INFO", "auth", "token refreshed user=u_1290"],
+        [221, "09:12:16", "WARN", "worker", "retrying job 88f1 attempt=2"],
+        [222, "09:12:18", "INFO", "checkout", "POST /api/checkout 200 205ms req=2a9c"],
+        [223, "09:12:19", "INFO", "worker", "job 88f1 done in 1.8s"],
+      ],
+      answer: {
+        state: "refused", head: "insufficient evidence", model: "ollama/qwen3:4b",
+        title: "These logs don't answer that",
+        body: "Nothing here records revenue, so it says so instead of guessing",
+        cites: [],
+      },
+    },
+  ];
+
+  const inv = $("#inv"), logs = $("#invLogs"), qEl = $("#invQ"), ans = $("#invAns"), wires = $("#invWires");
+  const stEl = $("#invState"), stTxt = $("#invStateTxt");
+  let visible = true;
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(inv);
+  const ready = async () => { while (!visible || document.hidden) await sleep(300); };
+  const setState = (s, t) => { stEl.dataset.s = s; stTxt.textContent = t; };
+
+  const renderLines = (sc) => {
+    logs.innerHTML = sc.lines.map(([no, t, lv, svc, msg, cite]) =>
+      `<div class="ln" data-cite="${cite ? 1 : 0}"><span class="ln__no">${no}</span><span class="ln__t">${t}</span><span class="ln__lv ${lv}">${lv}</span><span class="ln__svc">${svc}</span><span class="ln__msg">${esc(msg)}</span><span class="ln__tag">[${no}]</span></div>`).join("") +
+      `<div class="scan"></div>`;
+  };
+  const renderAnswer = (a) => {
+    ans.innerHTML = `<p class="ans__head ${a.state === "refused" ? "refused" : ""}"><span class="dot" aria-hidden="true"></span><span>${esc(a.head)}</span><span>${esc(a.model)}</span></p>
+      <p class="ans__title">${esc(a.title)}</p><p class="ans__body">${esc(a.body)}</p>
+      <p class="ans__cites">${a.cites.length ? "evidence " + a.cites.map((c) => `<span class="cite">${esc(c)}</span>`).join("") : "0 citations · nothing guessed"}</p>`;
+  };
+  const drawWires = (animate) => {
+    const box = inv.getBoundingClientRect(), card = ans.getBoundingClientRect(), lbox = logs.getBoundingClientRect();
+    const cited = $$(".ln.cited .ln__tag", logs);
+    wires.innerHTML = "";
+    cited.forEach((tag, i) => {
+      const r = tag.getBoundingClientRect();
+      if (r.bottom > lbox.bottom || r.top < lbox.top) return;
+      // orthogonal route down the right margin, like a span in a trace view
+      const sx = lbox.right - box.left, sy = r.top + r.height / 2 - box.top;
+      const lane = sx + 4 + (cited.length - 1 - i) * 4;
+      const ex = card.right - box.left, ey = card.top - box.top + 24 + i * 8;
+      const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      p.setAttribute("d", `M${sx},${sy} H${lane - 3} Q${lane},${sy} ${lane},${sy + 3} V${ey - 3} Q${lane},${ey} ${lane - 3},${ey} H${ex}`);
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("cx", sx); c.setAttribute("cy", sy); c.setAttribute("r", 2);
+      wires.append(p, c);
+      if (animate) {
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = len; p.style.strokeDashoffset = len;
+        p.getBoundingClientRect();
+        p.style.transitionDelay = i * 80 + "ms";
+        p.style.strokeDashoffset = 0;
+      }
+    });
+  };
+  const showFinal = (sc) => {
+    renderLines(sc); qEl.textContent = sc.q;
+    $$(".ln", logs).forEach((l) => { l.classList.add("in"); if (l.dataset.cite === "1") l.classList.add("cited"); });
+    renderAnswer(sc.answer); ans.classList.add("in");
+    setState(sc.answer.state, sc.answer.state === "ok" ? "answered" : "refused");
+    requestAnimationFrame(() => drawWires(false));
+  };
+
+  const play = async () => {
+    for (let k = 0; ; k = (k + 1) % SCENARIOS.length) {
+      const sc = SCENARIOS[k];
+      await ready();
+      // reset
+      wires.innerHTML = ""; ans.classList.remove("in"); qEl.textContent = "";
+      renderLines(sc); setState("busy", "reading question");
+      inv.classList.add("is-typing");
+      for (const ch of sc.q) { qEl.textContent += ch; await sleep(28 + Math.random() * 30); }
+      await sleep(300);
+      inv.classList.remove("is-typing");
+      // stream the logs in
+      setState("busy", "retrieving · bm25 + embeddings");
+      const lines = $$(".ln", logs);
+      for (const l of lines) { l.classList.add("in"); await sleep(70); }
+      await sleep(250);
+      // scan for evidence
+      setState("busy", "checking evidence");
+      const scan = $(".scan", logs);
+      scan.style.opacity = 1;
+      for (let i = 0; i < lines.length; i++) {
+        scan.style.transform = `translateY(${i * 22}px)`;
+        await sleep(130);
+        if (lines[i].dataset.cite === "1") lines[i].classList.add("cited");
+      }
+      scan.style.opacity = 0;
+      if (!sc.answer.cites.length) lines.forEach((l) => l.classList.add("dim"));
+      await sleep(250);
+      // answer and wires
+      renderAnswer(sc.answer);
+      ans.classList.add("in");
+      setState(sc.answer.state, sc.answer.state === "ok" ? "answered" : "refused");
+      await sleep(200);
+      drawWires(true);
+      await sleep(5200);
+      ans.classList.remove("in"); wires.innerHTML = "";
+      lines.forEach((l) => l.classList.remove("in"));
+      await sleep(450);
+    }
+  };
+  if (reduce) showFinal(SCENARIOS[0]); else setTimeout(play, 600);
+  addEventListener("resize", () => { if (ans.classList.contains("in")) drawWires(false); });
 
   /* ---------- ask: BM25 over the portfolio's own facts ---------- */
-  // Every document cites where it comes from (a section anchor). Nothing leaves the browser.
   const DOCS = [
     ["Senior Software Engineer (AI & Automation) at CodeX since June 2026, in Islamabad.", "trace:codex"],
     ["Built and leads ImpairmentIQ, a production LLM agent pipeline that turns unstructured clinical reports into structured medical findings across 11 body-part modules.", "trace:codex"],
@@ -119,12 +271,11 @@
     ["Based in Islamabad, Pakistan. Open to remote, hybrid and onsite roles in AI, LLM, automation and backend engineering. Email ahsannadeem700@gmail.com.", "contact"],
     ["4.5+ years of experience building production software, automation and Generative AI systems.", "top"],
   ];
-  const LABEL = { "trace:codex": "trace › codex", "trace:huawei": "trace › huawei", "trace:backendz": "trace › backendz", "trace:iqra": "trace › iqra", "trace:punjab": "trace › punjab", work: "work", oss: "open source", evals: "evals", stack: "stack", contact: "contact", top: "summary" };
+  const LABEL = { "trace:codex": "career › codex", "trace:huawei": "career › huawei", "trace:backendz": "career › backendz", "trace:iqra": "career › iqra", "trace:punjab": "career › punjab", work: "work", oss: "open source", evals: "evals", stack: "stack", contact: "contact", top: "summary" };
   const STOP = new Set("a an and are as at be been by can did do does for from has have he him his how i in is it its of on or so that the their them they this to was what when where which who why will with you your about any ever know used use using worked work experience much many tell me there".split(" "));
-  const ALIAS = { cicd: ["ci", "cd"], llms: ["llm"], tests: ["test"], testing: ["test"], automated: ["automation"], automate: ["automation"], e2e: ["end", "test"], k8s: ["kubernetes"], gpt: ["openai"], chatgpt: ["openai"], anthropic: ["claude"], postgres: ["postgresql"], js: ["javascript"], bi: ["bi", "power"], rpa: ["automation"], evaluate: ["evaluation"], evals: ["evaluation"], eval: ["evaluation"] };
-  const stem = (w) => w.length > 4 ? w.replace(/(ings|ing|ies|ed|es|s)$/, (m) => (m === "ies" ? "y" : "")) : w;
-  const tok = (s) => s.toLowerCase().replace(/ci\/cd/g, "cicd").split(/[^a-z0-9#@.]+/).map((w) => w.replace(/^\.+|\.+$/g, "")).filter((w) => w && !STOP.has(w))
-    .flatMap((w) => (ALIAS[w] || [w])).map(stem);
+  const ALIAS = { cicd: ["ci", "cd"], llms: ["llm"], tests: ["test"], testing: ["test"], automated: ["automation"], automate: ["automation"], e2e: ["end", "test"], k8s: ["kubernetes"], gpt: ["openai"], chatgpt: ["openai"], anthropic: ["claude"], postgres: ["postgresql"], js: ["javascript"], rpa: ["automation"], evaluate: ["evaluation"], evals: ["evaluation"], eval: ["evaluation"] };
+  const stem = (w) => (w.length > 4 ? w.replace(/(ings|ing|ies|ed|es|s)$/, (m) => (m === "ies" ? "y" : "")) : w);
+  const tok = (s) => s.toLowerCase().replace(/ci\/cd/g, "cicd").split(/[^a-z0-9#@.]+/).map((w) => w.replace(/^\.+|\.+$/g, "")).filter((w) => w && !STOP.has(w)).flatMap((w) => ALIAS[w] || [w]).map(stem);
   const D = DOCS.map(([t]) => tok(t));
   const avg = D.reduce((a, d) => a + d.length, 0) / D.length;
   const df = new Map();
@@ -135,19 +286,13 @@
     if (!qt.length) return { qt, hits: [] };
     const k1 = 1.4, b = 0.75;
     const hits = D.map((d, i) => {
-      let s = 0, matched = 0;
-      qt.forEach((w) => {
-        const f = d.filter((x) => x === w).length;
-        if (f) { matched++; s += idf(w) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.length / avg)); }
-      });
-      return { i, s, matched };
-    }).filter((h) => h.s > 1.2 && h.matched >= Math.min(1, qt.length)).sort((a, b) => b.s - a.s).slice(0, 3);
+      let s = 0;
+      qt.forEach((w) => { const f = d.filter((x) => x === w).length; if (f) s += idf(w) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.length / avg)); });
+      return { i, s };
+    }).filter((h) => h.s > 1.2).sort((a, b) => b.s - a.s).slice(0, 3);
     return { qt, hits };
   };
-  const highlight = (text, qt) => esc(text).replace(/[A-Za-z0-9#@.+]+/g, (w) => {
-    const t = tok(w);
-    return t.length && t.some((x) => qt.includes(x)) ? `<mark>${w}</mark>` : w;
-  });
+  const highlight = (text, qt) => esc(text).replace(/[A-Za-z0-9#@.+]+/g, (w) => { const t = tok(w); return t.length && t.some((x) => qt.includes(x)) ? `<mark>${w}</mark>` : w; });
   const out = $("#askOut"), input = $("#askInput");
   const run = (q) => {
     q = q.trim();
@@ -156,19 +301,19 @@
     const { qt, hits } = search(q);
     const ms = (performance.now() - t0).toFixed(1);
     if (!hits.length) {
-      out.innerHTML = `<div class="hit hit--none"><p><span class="lvl lvl--warn">INSUFFICIENT EVIDENCE</span> Nothing on this page supports an answer to “${esc(q)}”. I'd rather say that than guess. Try asking about LLMs, RAG, Playwright, Huawei or evals, or <a href="mailto:ahsannadeem700@gmail.com">email me</a>.</p></div>`;
+      out.innerHTML = `<div class="hit hit--none"><p class="hit__txt"><b>Insufficient evidence.</b> Nothing on this page supports an answer to “${esc(q)}”, so I won't guess. Try LLMs, RAG, Playwright, Huawei or evals, or <a href="mailto:ahsannadeem700@gmail.com">email me</a>.</p></div>`;
       return;
     }
-    out.innerHTML = `<p class="ask__meta">${hits.length} cited result${hits.length > 1 ? "s" : ""} · bm25 · ${D.length} facts searched in ${ms} ms</p>` +
+    out.innerHTML = `<p class="ask__meta">${hits.length} cited result${hits.length > 1 ? "s" : ""} · bm25 over ${D.length} facts · ${ms} ms</p>` +
       hits.map((h, k) => {
         const [text, src] = DOCS[h.i];
         const anchor = src.startsWith("trace:") ? "#span-" + src.slice(6) : "#" + src;
-        return `<div class="hit"><p>${highlight(text, qt)}</p><p class="hit__src"><span>[${k + 1}] score ${h.s.toFixed(2)}</span><a href="${anchor}" data-src="${src}">source: ${LABEL[src]} →</a></p></div>`;
+        return `<div class="hit"><span class="hit__n">[${k + 1}]</span><p class="hit__txt">${highlight(text, qt)}</p><a class="hit__src" href="${anchor}" data-src="${src}">${LABEL[src]} →</a></div>`;
       }).join("");
   };
   $("#askForm").addEventListener("submit", (e) => { e.preventDefault(); run(input.value); });
   let deb;
-  input.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => run(input.value), 220); });
+  input.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => run(input.value), 200); });
   $$("#askChips button").forEach((b) => b.addEventListener("click", () => { input.value = b.textContent; run(b.textContent); input.focus(); }));
   out.addEventListener("click", (e) => {
     const a = e.target.closest("a[data-src]");
@@ -183,20 +328,14 @@
   /* ---------- copy email ---------- */
   const copyBtn = $("#copyBtn");
   copyBtn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(copyBtn.dataset.copy); copyBtn.textContent = "Copied ✓"; }
+    try { await navigator.clipboard.writeText(copyBtn.dataset.copy); copyBtn.textContent = "Copied"; }
     catch (e) { copyBtn.textContent = copyBtn.dataset.copy; }
     setTimeout(() => (copyBtn.textContent = "Copy email"), 1800);
   });
 
-  /* ---------- reveal + active nav ---------- */
+  /* ---------- active nav link ---------- */
   if ("IntersectionObserver" in window) {
-    if (!reduce) {
-      const els = $$(".sec-head, .card, .repo, .evals, .wf, .manifest, .signals, .ask__form, .contact h2");
-      els.forEach((el) => el.classList.add("rv"));
-      const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" });
-      els.forEach((el) => io.observe(el));
-    }
-    const links = new Map($$(".bar__nav a").map((a) => [a.getAttribute("href").slice(1), a]));
+    const links = new Map($$(".nav__links a").map((a) => [a.getAttribute("href").slice(1), a]));
     const nav = new IntersectionObserver((es) => es.forEach((en) => {
       if (en.isIntersecting) links.forEach((a, id) => a.classList.toggle("is-on", id === en.target.id));
     }), { rootMargin: "-45% 0px -50% 0px" });
