@@ -34,6 +34,7 @@
 
   [".cv-grid i", ".bars i"].forEach((sel) => $$(".proj").forEach((p) => $$(sel, p).forEach((el, i) => el.style.setProperty("--i", i))));
   $$(".proj").forEach((p) => $$(".cover-flow i, .cover-graph i", p).forEach((el, i) => el.style.setProperty("--i", i)));
+  $$(".rtm i.on").forEach((el, i) => el.style.setProperty("--i", i));
 
   const groups = [".hl", ".eyebrow", ".sec h2", ".ex", ".demo__txt", ".inv", ".job", ".filters", ".proj", ".ms", ".cta", ".sk", ".ask", ".contact__info", ".form"];
   groups.forEach((sel) => $$(sel).forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--d", Math.min(i, 5)); }));
@@ -227,13 +228,17 @@
     ["Quality and test automation: Playwright (Python), Selenium, end-to-end testing, CI/CD test suites, regression and determinism testing, LLM evaluation against ground truth.", "skills"],
     ["Data engineering and automation: MySQL, ETL pipelines, Pandas, NumPy, OpenPyXL, PyPDF2, Power BI with DAX, PyAutoGUI, OpenCV, PyQt5.", "skills"],
     ["Spoken languages: English (professional), Urdu and Punjabi.", "skills"],
+    ["Managed end-to-end QA (quality assurance) on a CodeX project with 240+ test cases before deployment: helped define the test plan, broke requirements into test scenarios and step-by-step test cases, organised test suites and kept a requirements traceability matrix (RTM) for full coverage.", "projects"],
+    ["QA execution: integration testing across services, end-to-end E2E testing of user workflows and coordinating user acceptance testing (UAT) before release, while developers owned unit testing.", "projects"],
+    ["On every build: smoke testing for stability, sanity testing for targeted fixes and regression testing; monitored test coverage and worked to remove flaky tests from the pipeline. Mostly black-box testing, with white-box testing where logic needed it.", "projects"],
+    ["Defect management: logged bugs with severity and priority and tracked them through the full bug lifecycle to closure, covering verification against specs and validation of user needs.", "projects"],
     ["Based in Islamabad, Pakistan. Open to remote, hybrid and onsite roles in AI, LLM, automation and backend engineering.", "contact"],
     ["Resume: a two-page PDF you can download from the top of this page and the contact section.", "contact"],
     ["Mentors engineers on three AI and automation projects and leads ImpairmentIQ at CodeX.", "milestones"],
   ];
   const LABEL = { experience: "Experience", projects: "Projects", milestones: "Milestones", skills: "Skills", contact: "Contact" };
   const STOP = new Set("a an and are as at be been by can did do does for from has have he him his how i in is it its of on or so that the their them they this to was what when where which who why will with you your about any ever know used use using worked work experience much many tell me there skill skills looking try".split(" "));
-  const ALIAS = { cicd: ["ci", "cd"], cv: ["resume"], resum: ["resume"], llms: ["llm"], tests: ["test"], testing: ["test"], automated: ["automation"], automate: ["automation"], e2e: ["end", "test"], k8s: ["kubernetes"], gpt: ["openai"], chatgpt: ["openai"], anthropic: ["claude"], js: ["javascript"], rpa: ["automation"], evaluate: ["evaluation"], evals: ["evaluation"], eval: ["evaluation"] };
+  const ALIAS = { qa: ["qa", "quality"], bugs: ["bug"], defects: ["defect"], uat: ["uat", "acceptance"], rtm: ["rtm", "traceability"], cicd: ["ci", "cd"], cv: ["resume"], resum: ["resume"], llms: ["llm"], tests: ["test"], testing: ["test"], automated: ["automation"], automate: ["automation"], e2e: ["end", "test"], k8s: ["kubernetes"], gpt: ["openai"], chatgpt: ["openai"], anthropic: ["claude"], js: ["javascript"], rpa: ["automation"], evaluate: ["evaluation"], evals: ["evaluation"], eval: ["evaluation"] };
   const stem = (w) => (w.length > 4 ? w.replace(/(ings|ing|ies|ed|es|s)$/, (m) => (m === "ies" ? "y" : "")) : w);
   const tok = (s) => s.toLowerCase().replace(/ci\/cd/g, "cicd").split(/[^a-z0-9#@.]+/).map((w) => w.replace(/^\.+|\.+$/g, "")).filter((w) => w && !STOP.has(w)).flatMap((w) => ALIAS[w] || [w]).map(stem);
   const D = DOCS.map(([t]) => tok(t));

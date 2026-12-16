@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" />
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -113,8 +113,8 @@
     <article class="ex">
       <span class="ex__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
       <h3>LLM evaluation and test automation</h3>
-      <p>Ground-truth accuracy tests and determinism audits for LLM output, plus end-to-end suites that run in CI/CD so every release is checked before it ships</p>
-      <p class="ex__stack"><span class="muted">Tech stack</span> <span class="chips"><span>Playwright</span><span>pytest</span><span>Selenium</span><span>CI/CD</span><span>DeepEval</span></span></p>
+      <p>Full QA cycles from test plan to UAT: test cases traced to requirements, integration and E2E testing, smoke and regression on every build. Plus ground-truth and determinism tests for LLM output</p>
+      <p class="ex__stack"><span class="muted">Tech stack</span> <span class="chips"><span>Playwright</span><span>pytest</span><span>Selenium</span><span>CI/CD</span><span>RTM</span><span>UAT</span></span></p>
     </article>
     <article class="ex">
       <span class="ex__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></span>
@@ -163,6 +163,7 @@
         <ul>
           <li>Built and lead <b>ImpairmentIQ</b>, a production LLM agent pipeline that turns unstructured clinical reports into structured medical findings across 11 body-part modules</li>
           <li>Designed its evaluation framework: byte-identical output on 10 of 11 modules across repeated runs, and zero false positives on the ground-truth set</li>
+          <li>Managed <b>end-to-end QA</b> on a company project: 240+ test cases before deployment, from test plan and traceability matrix to integration, E2E and regression testing and UAT sign-off</li>
           <li>Delivered <b>AI Log Intelligence</b> with a RAG layer (embeddings, FAISS) for root-cause analysis over logs and incident history</li>
           <li>Built an <b>AI eBook generation pipeline</b>, prompt to finished book, running in production</li>
           <li>Wrote <b>Playwright</b> end-to-end suites in CI/CD on the team's last two projects</li>
@@ -264,6 +265,29 @@
       </div>
       <p class="proj__desc">Ask about your logs and get root-cause hypotheses that cite exact lines, or a refusal when the logs can't tell. No answer repeated a prompt injection</p>
       <p class="proj__tags mono">FastAPI · Ollama · BM25 + embeddings · Angular · Docker</p>
+    </article>
+
+    <article class="proj proj--wide" data-k="work">
+      <div class="proj__cover cover-rtm" aria-hidden="true">
+        <div class="rtm"><span></span><span class="mono">TC1</span><span class="mono">TC2</span><span class="mono">TC3</span><span class="mono">TC4</span><span class="mono">TC5</span><span class="mono">TC6</span><span class="mono">TC7</span><span class="mono">TC8</span><span class="rtm__req mono">REQ-01</span><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><span class="rtm__req mono">REQ-02</span><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><span class="rtm__req mono">REQ-03</span><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class=""></i><span class="rtm__req mono">REQ-04</span><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i><i class="on"></i><span class="rtm__req mono">REQ-05</span><i class=""></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <p class="mono">traceability matrix · every requirement mapped to test cases (illustrative)</p>
+      </div>
+      <div class="proj__body">
+        <div class="proj__info">
+          <div>
+            <h3>End-to-end QA for a CodeX product</h3>
+            <p class="proj__kpi"><b>240+</b> test cases run before deployment, plan to UAT</p>
+            <p class="proj__status"><span class="dot dot--off" aria-hidden="true"></span>Released · CodeX</p>
+          </div>
+        </div>
+        <ul class="proj__steps">
+          <li><b>Plan</b> Helped write the test plan, broke requirements into scenarios and step-by-step cases, organised suites and kept an RTM for full coverage</li>
+          <li><b>Test</b> Integration testing across services and E2E testing of user workflows, while developers owned unit tests. Mostly black-box, white-box where logic needed it</li>
+          <li><b>Every build</b> Smoke for stability, sanity for targeted fixes, regression so updates didn't break existing features. Tracked coverage and hunted down flaky tests</li>
+          <li><b>Release</b> Logged defects with severity and priority, followed each through to closure, and coordinated UAT before release</li>
+        </ul>
+        <p class="proj__tags mono">Test planning · RTM · integration · E2E · smoke · sanity · regression · UAT · defect lifecycle</p>
+      </div>
     </article>
 
     <article class="proj" data-k="work">
@@ -368,6 +392,11 @@
         <p>ImpairmentIQ's evaluation framework: no false positives on the ground-truth set, byte-identical output on 10 of 11 modules</p>
       </li>
       <li class="ms">
+        <p class="ms__meta"><span class="tag">Quality</span><span class="mono muted">2026</span></p>
+        <h3>Owned QA from plan to release</h3>
+        <p>Took a company project through the full test cycle with 240+ test cases before deployment: test plan, traceability matrix, integration and E2E testing, regression on every build and UAT</p>
+      </li>
+      <li class="ms">
         <p class="ms__meta"><span class="tag">Leadership</span><span class="mono muted">2026</span></p>
         <h3>Mentor on three AI projects</h3>
         <p>Mentoring engineers on OSINT, AI eBook generation and ImpairmentIQ, and bringing Claude Code, Codex and MCP into the team</p>
@@ -395,7 +424,7 @@
   <h2 id="skills-h">Skills</h2>
   <div class="skills">
     <div class="sk"><h3>AI and LLM</h3><p class="chips"><span>Generative AI</span><span>LLM agents</span><span>Agentic workflows</span><span>RAG</span><span>FAISS</span><span>Embeddings</span><span>Prompt engineering</span><span>Structured output</span><span>MCP servers</span><span>Claude</span><span>OpenAI</span><span>Gemini</span><span>n8n</span></p></div>
-    <div class="sk"><h3>Testing and quality</h3><p class="chips"><span>Playwright</span><span>Selenium</span><span>pytest</span><span>E2E testing</span><span>CI/CD test suites</span><span>Regression testing</span><span>Determinism testing</span><span>LLM evaluation</span></p></div>
+    <div class="sk"><h3>Testing and quality</h3><p class="chips"><span>Test planning</span><span>Test cases and suites</span><span>Traceability matrix (RTM)</span><span>Integration testing</span><span>E2E testing</span><span>Smoke and sanity</span><span>Regression testing</span><span>UAT</span><span>Black-box and white-box</span><span>Defect lifecycle</span><span>Playwright</span><span>Selenium</span><span>pytest</span><span>CI/CD test suites</span><span>Determinism testing</span><span>LLM evaluation</span></p></div>
     <div class="sk"><h3>Backend</h3><p class="chips"><span>Python</span><span>FastAPI</span><span>Flask</span><span>Django</span><span>REST APIs</span><span>JavaScript</span><span>SQL</span><span>Git</span><span>AWS</span></p></div>
     <div class="sk"><h3>Data and automation</h3><p class="chips"><span>MySQL</span><span>ETL pipelines</span><span>Pandas</span><span>NumPy</span><span>Power BI</span><span>DAX</span><span>OpenPyXL</span><span>PyPDF2</span><span>PyAutoGUI</span><span>OpenCV</span><span>PyQt5</span></p></div>
   </div>
@@ -444,6 +473,6 @@
   <span><a href="Ahsan-Nadeem-CV.pdf" download>Résumé</a> · hand-written HTML, CSS and JS · no trackers</span>
 </footer>
 
-<script src="main.js?v=6" defer></script>
+<script src="main.js?v=7" defer></script>
 </body>
 </html>

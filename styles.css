@@ -270,6 +270,24 @@ h3 { margin: 0; font-size: 18px; line-height: 1.35; font-weight: 500; }
 .more:hover { color: var(--t1); border-color: var(--line2); background: var(--card); }
 @media (max-width: 760px) { .projects { grid-template-columns: minmax(0, 1fr); } .proj__cover { height: 200px; padding: 24px; } }
 
+/* wide QA card: matrix left, steps right */
+.proj--wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; align-items: center; }
+.proj--wide .proj__cover { height: 100%; min-height: 300px; }
+.proj--wide .proj__info { padding-top: 0; }
+.proj__steps { list-style: none; margin: 8px 0 0; padding: 0 4px; display: grid; gap: 12px; }
+.proj__steps li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; font-size: 15px; line-height: 1.5; color: var(--t2); }
+.proj__steps b { font-weight: 500; color: var(--t1); font-size: 14px; }
+@media (max-width: 860px) { .proj--wide { grid-template-columns: minmax(0, 1fr); gap: 0; } .proj--wide .proj__cover { min-height: 0; } .proj--wide .proj__info { padding-top: 20px; } }
+@media (max-width: 480px) { .proj__steps li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+
+.rtm { display: grid; grid-template-columns: 56px repeat(8, minmax(0, 1fr)); gap: 6px; align-items: center; margin-bottom: 16px; }
+.rtm > span { font-size: 11px; color: var(--t3); text-align: center; white-space: nowrap; }
+.rtm .rtm__req { text-align: left; color: var(--t2); }
+.rtm i { aspect-ratio: 1; max-height: 28px; border-radius: 6px; background: var(--raised); border: 1px solid var(--line); position: relative; }
+.rtm i.on::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; background: var(--ok); transition: transform .35s var(--ease); transition-delay: calc(var(--i, 0) * 25ms); }
+.js .proj:not(.is-in) .rtm i.on::after { transform: scale(0); }
+@media (max-width: 560px) { .rtm { grid-template-columns: 48px repeat(8, minmax(0, 1fr)); gap: 4px; } .rtm > span:not(.rtm__req) { font-size: 9px; } }
+
 /* cover visuals, drawn in code */
 .cv-grid { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
 .cv-grid i { height: 72px; border-radius: 6px; background: var(--ok); opacity: .85; transform-origin: bottom; transition: transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 50ms); }
