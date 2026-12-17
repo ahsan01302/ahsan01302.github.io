@@ -174,7 +174,7 @@ export const en: Content = {
         tag: 'Education',
         role: 'BS Computer Science',
         org: 'Iqra University · Islamabad',
-        points: ['Final-year project: Natural Floor Prediction, an AI-based app', 'Before that: Intermediate in Computer Science, Punjab College (2014 – 2016)'],
+        points: ['Final-year project: Natural Flood Prediction, an AI-based app', 'Before that: Intermediate in Computer Science, Punjab College (2014 – 2016)'],
       },
     ],
     showMore: 'Show {n} more',
