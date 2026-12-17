@@ -1,0 +1,60 @@
+---
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { projectMeta, site } from '../../data/site';
+import { langFromParam, langPaths, localePath, t } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langFromParam(Astro.params.lang);
+const c = t(lang);
+const p = c.projects;
+const filters = [
+  { key: 'all', label: p.filters.all },
+  { key: 'work', label: p.filters.work },
+  { key: 'open', label: p.filters.open },
+];
+---
+
+<BaseLayout lang={lang} path="/projects/" title={p.title} description={p.description}>
+  <PageHero eyebrow={p.heroEyebrow} title={p.heroTitle} subtitle={p.heroSubtitle} compact />
+
+  <section class="section aw-section">
+    <div class="container">
+      <div class="buttons is-centered mb-6" role="group" aria-label={p.filterLabel}>
+        {
+          filters.map((f, i) => (
+            <button type="button" class:list={['button aw-filter', { 'is-primary': i === 0 }]} data-filter={f.key} aria-pressed={i === 0 ? 'true' : 'false'}>
+              {f.label}
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="columns is-multiline">
+        {
+          p.items.map((item, i) => (
+            <div class="column is-4" data-kind={projectMeta[i].kind}>
+              <ServiceCard {...item} tags={projectMeta[i].tags} href={projectMeta[i].href} linkLabel={c.common.viewCode} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow={p.ctaEyebrow}
+    title={p.ctaTitle}
+    text={p.ctaText}
+    ctaLabel="GitHub"
+    ctaHref={site.github}
+    secondaryLabel={c.common.contactMe}
+    secondaryHref={localePath(lang, '/contact/')}
+  />
+</BaseLayout>
+

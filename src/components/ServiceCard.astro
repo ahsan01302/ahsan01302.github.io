@@ -1,0 +1,41 @@
+---
+import type { Card } from '../i18n/types';
+
+interface Props extends Card {
+  /** Tech names, shown as small tags (kept in English). */
+  stack?: string[];
+  stackLabel?: string;
+  tags?: string;
+  href?: string;
+  linkLabel?: string;
+  kind?: string;
+}
+
+const { title, description, details, format, stack, stackLabel, tags, href, linkLabel, kind } = Astro.props;
+---
+
+<article class="card aw-card" data-kind={kind}>
+  <div class="card-content aw-card-content is-flex is-flex-direction-column">
+    <h3 class="title is-4">{title}</h3>
+    <p class="mb-4">{description}</p>
+    <ul class="aw-check-list mb-4">
+      {details.map((item) => <li>{item}</li>)}
+    </ul>
+    {
+      stack && (
+        <div class="mb-4" aria-label={stackLabel}>
+          {stack.map((s) => <span class="aw-tag" translate="no">{s}</span>)}
+        </div>
+      )
+    }
+    {tags && <p class="aw-card-tags mb-4" translate="no" dir="ltr">{tags}</p>}
+    <p class="aw-card-format">
+      {format}
+      {href && (
+        <a class="aw-card-cta" href={href} target="_blank" rel="noopener">
+          {linkLabel} <span class="aw-arrow" aria-hidden="true">↗</span>
+        </a>
+      )}
+    </p>
+  </div>
+</article>

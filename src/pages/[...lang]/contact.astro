@@ -1,0 +1,115 @@
+---
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import { en } from '../../i18n/en';
+import { langFromParam, langPaths, t } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langFromParam(Astro.params.lang);
+const c = t(lang);
+const k = c.contact;
+---
+
+<BaseLayout lang={lang} path="/contact/" title={k.title} description={k.description}>
+  <PageHero eyebrow={k.heroEyebrow} title={k.heroTitle} subtitle={k.heroSubtitle} compact />
+
+  <section class="section aw-section">
+    <div class="container">
+      <div class="columns">
+        <div class="column is-5">
+          <h2 class="title is-4">{k.findTitle}</h2>
+          <div class="aw-contact-list">
+            <div>
+              <p class="aw-contact-label mb-1">{k.labels.email}</p>
+              <p class="aw-copy-row">
+                <a href={`mailto:${site.email}`} dir="ltr">{site.email}</a>
+                <button type="button" class="button is-small is-outlined" data-copy={site.email} data-done={k.copied}>{k.copy}</button>
+              </p>
+            </div>
+            <div>
+              <p class="aw-contact-label mb-1">{k.labels.linkedin}</p>
+              <a href={site.linkedin} target="_blank" rel="noopener" dir="ltr">{site.linkedinHandle}</a>
+            </div>
+            <div>
+              <p class="aw-contact-label mb-1">{k.labels.github}</p>
+              <a href={site.github} target="_blank" rel="noopener" dir="ltr">{site.githubHandle}</a>
+            </div>
+            <div>
+              <p class="aw-contact-label mb-1">{k.labels.resume}</p>
+              <a href={site.resume} download dir="ltr">Ahsan-Nadeem-CV.pdf</a> <span class="aw-form-note">· {c.common.pdfPages}</span>
+            </div>
+            <div>
+              <p class="aw-contact-label mb-1">{k.labels.location}</p>
+              <p>{c.footer.location}</p>
+            </div>
+            <div>
+              <p class="aw-contact-label mb-1">{k.labels.workMode}</p>
+              <p>{k.workMode}</p>
+            </div>
+          </div>
+
+          <div class="aw-notice mt-5">{k.notice}</div>
+        </div>
+
+        <div class="column is-6 is-offset-1">
+          <h2 class="title is-4">{k.formTitle}</h2>
+
+          <form id="contact-form" method="post" action="#" data-astro-reload data-email={site.email} data-opening={k.opening}>
+            <div class="field">
+              <label class="label" for="contact-name">{k.name}</label>
+              <div class="control">
+                <input class="input" id="contact-name" name="name" type="text" placeholder={k.namePh} autocomplete="name" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="contact-email">{k.yourEmail}</label>
+              <div class="control">
+                <input class="input" id="contact-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" dir="ltr" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="contact-company">{k.company}</label>
+              <div class="control">
+                <input class="input" id="contact-company" name="company" type="text" placeholder={k.companyPh} autocomplete="organization" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="contact-topic">{k.topic}</label>
+              <div class="control">
+                <div class="select is-fullwidth">
+                  <select id="contact-topic" name="topic">
+                    {k.topics.map((topic, i) => <option value={en.contact.topics[i]}>{topic}</option>)}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="label" for="contact-message">{k.message}</label>
+              <div class="control">
+                <textarea class="textarea" id="contact-message" name="message" placeholder={k.messagePh} rows="5" required></textarea>
+              </div>
+              <p class="help">{k.help}</p>
+            </div>
+
+            <div class="field">
+              <div class="control">
+                <button class="button is-primary" type="submit">{k.send}</button>
+              </div>
+            </div>
+
+            <p id="contact-form-status" class="aw-form-note" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

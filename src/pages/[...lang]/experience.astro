@@ -1,0 +1,167 @@
+---
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { certificates, site, skills } from '../../data/site';
+import { langFromParam, langPaths, localePath, t } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langFromParam(Astro.params.lang);
+const c = t(lang);
+const x = c.experience;
+const VISIBLE = 5;
+---
+
+<BaseLayout lang={lang} path="/experience/" title={x.title} description={x.description}>
+  <PageHero eyebrow={x.heroEyebrow} title={x.heroTitle} subtitle={x.heroSubtitle} compact />
+
+  <section class="section aw-section">
+    <div class="container">
+      <div class="columns is-vcentered">
+        <div class="column is-7">
+          <h2 class="title is-2 mb-4">{x.storyTitle}</h2>
+          <div class="content">
+            {x.story.map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+        <div class="column is-5">
+          <div class="box aw-hero-box">
+            <p class="aw-eyebrow mb-3">{x.shortTitle}</p>
+            <ul class="aw-check-list">
+              {x.short.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section aw-section aw-section-alt">
+    <div class="container">
+      <div class="aw-section-head">
+        <p class="aw-eyebrow mb-2">{x.valuesEyebrow}</p>
+        <h2 class="title is-2">{x.valuesTitle}</h2>
+      </div>
+      <div class="columns">
+        {
+          x.values.map((value, index) => (
+            <div class="column is-4">
+              <div class="box aw-card">
+                <p class="aw-value-number mb-2">{String(index + 1).padStart(2, '0')}</p>
+                <h3 class="title is-5">{value.title}</h3>
+                <p>{value.description}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section aw-section" id="career">
+    <div class="container">
+      <div class="aw-section-head">
+        <p class="aw-eyebrow mb-2">{x.careerEyebrow}</p>
+        <h2 class="title is-2">{x.careerTitle}</h2>
+      </div>
+
+      <ol class="aw-timeline">
+        {
+          x.jobs.map((job, i) => (
+            <li class="aw-job">
+              <div class="aw-job-when">
+                <p class="aw-job-date">{job.when}</p>
+                <span class:list={['aw-tag', { 'is-current': i === 0 }]}>{job.tag}</span>
+              </div>
+              <div class="box aw-card aw-job-body">
+                <h3 class="title is-4 mb-1">{job.role}</h3>
+                <p class="aw-form-note mb-4">{job.org}</p>
+                <ul class="aw-check-list">
+                  {job.points.slice(0, VISIBLE).map((p) => <li set:html={p} />)}
+                </ul>
+                {job.points.length > VISIBLE && (
+                  <details class="aw-more mt-3">
+                    <summary>{x.showMore.replace('{n}', String(job.points.length - VISIBLE))}</summary>
+                    <ul class="aw-check-list mt-3">
+                      {job.points.slice(VISIBLE).map((p) => <li set:html={p} />)}
+                    </ul>
+                  </details>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section aw-section aw-section-alt" id="certifications">
+    <div class="container">
+      <div class="aw-section-head">
+        <p class="aw-eyebrow mb-2">{x.certEyebrow}</p>
+        <h2 class="title is-2">{x.certTitle}</h2>
+      </div>
+
+      {
+        certificates.map((cert, i) => {
+          const text = x.certs[i];
+          return (
+            <div class="box aw-card aw-cert">
+              <span class="aw-avatar" aria-hidden="true">{cert.mark}</span>
+              <div class="aw-cert-text">
+                <h3 class="title is-5 mb-1" translate="no">{text.title}</h3>
+                <p class="mb-1">{text.by}</p>
+                <p class="aw-form-note">{text.meta}</p>
+              </div>
+              <button type="button" class="button is-outlined" data-cert={cert.id}>{text.view}</button>
+              <dialog class="aw-dialog" id={cert.id} aria-label={text.title}>
+                <div class="aw-dialog-bar">
+                  <p class="has-text-weight-semibold" translate="no">{text.title}</p>
+                  <form method="dialog"><button class="button is-small is-outlined">{text.close}</button></form>
+                </div>
+                <img src={cert.image} width={cert.width} height={cert.height} alt={text.frameTitle} loading="lazy" decoding="async" />
+                <p class="aw-dialog-foot"><a href={cert.file} target="_blank" rel="noopener">{text.open}</a></p>
+              </dialog>
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
+
+  <section class="section aw-section" id="skills">
+    <div class="container">
+      <div class="aw-section-head">
+        <p class="aw-eyebrow mb-2">{x.skillsEyebrow}</p>
+        <h2 class="title is-2">{x.skillsTitle}</h2>
+      </div>
+      <div class="columns is-multiline">
+        {
+          x.skillGroups.map((group, i) => (
+            <div class="column is-6">
+              <div class="box aw-card">
+                <h3 class="title is-5">{group}</h3>
+                <div translate="no">{skills[i].map((s) => <span class="aw-tag">{s}</span>)}</div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="aw-form-note has-text-centered mt-5">{x.spoken}</p>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow={c.home.ctaEyebrow}
+    title={c.home.ctaTitle}
+    text={c.home.ctaText}
+    ctaLabel={c.common.downloadResume}
+    ctaHref={site.resume}
+    secondaryLabel={c.common.contactMe}
+    secondaryHref={localePath(lang, '/contact/')}
+  />
+</BaseLayout>
+

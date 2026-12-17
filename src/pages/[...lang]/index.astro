@@ -1,0 +1,171 @@
+---
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { featuredProjects, projectMeta, serviceStacks, site } from '../../data/site';
+import { langFromParam, langPaths, localePath, t } from '../../i18n';
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const lang = langFromParam(Astro.params.lang);
+const c = t(lang);
+const h = c.home;
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: site.url,
+  jobTitle: c.meta.personTitle,
+  description: c.meta.description,
+  email: `mailto:${site.email}`,
+  image: new URL(site.ogImage, site.url).href,
+  address: { '@type': 'PostalAddress', addressLocality: 'Islamabad', addressCountry: 'PK' },
+  worksFor: { '@type': 'Organization', name: 'CodeX' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Iqra University' },
+  sameAs: [site.linkedin, site.github],
+  knowsAbout: ['LLM agents', 'Retrieval-augmented generation', 'LLM evaluation', 'Test automation', 'Playwright', 'Python', 'FastAPI'],
+  knowsLanguage: ['en', 'ur', 'pa'],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    name: 'Power BI for Business Intelligence (Cohort 17), certificate of participation',
+    credentialCategory: 'certificate',
+    recognizedBy: { '@type': 'Organization', name: 'AnalytixCamp' },
+    url: new URL('/certs/power-bi-analytixcamp-2026.pdf', site.url).href,
+  },
+};
+---
+
+<BaseLayout lang={lang} path="/" title={c.meta.title} schema={personSchema}>
+  <PageHero eyebrow={h.eyebrow} title={h.title} subtitle={h.subtitle}>
+    <div class="buttons mt-5">
+      <a class="button is-primary is-medium" href={localePath(lang, '/contact/')}>{c.common.contactMe}</a>
+      <a class="button is-medium is-outlined" href={site.resume} download>{c.common.downloadResume}</a>
+    </div>
+
+    <Fragment slot="aside">
+      <div class="box aw-hero-box">
+        <p class="aw-eyebrow mb-3">{h.asideTitle}</p>
+        <ul class="aw-now">
+          {h.aside.map((item) => <li set:html={item} />)}
+        </ul>
+        <p class="aw-form-note mt-4"><span class="aw-dot" aria-hidden="true"></span>{h.asideNote}</p>
+      </div>
+    </Fragment>
+  </PageHero>
+
+  <section class="section aw-section" aria-label={h.statsLabel}>
+    <div class="container">
+      <div class="columns is-mobile is-multiline has-text-centered">
+        {
+          h.stats.map((stat) => (
+            <div class="column is-half-mobile">
+              <span class="aw-stat-number" dir="ltr">{stat.value}</span>
+              <span class="aw-stat-label">{stat.label}</span>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section aw-section aw-section-alt">
+    <div class="container">
+      <div class="aw-section-head">
+        <p class="aw-eyebrow mb-2">{h.whatEyebrow}</p>
+        <h2 class="title is-2">{h.whatTitle}</h2>
+        <p class="subtitle is-6">{h.whatSubtitle}</p>
+      </div>
+
+      <div class="columns">
+        {
+          h.services.map((service, i) => (
+            <div class="column is-4">
+              <ServiceCard {...service} stack={serviceStacks[i]} stackLabel={h.stackLabel} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section aw-section">
+    <div class="container">
+      <div class="columns is-vcentered">
+        <div class="column is-7">
+          <p class="aw-quote mb-4">{h.resultQuote}</p>
+          <p class="has-text-weight-semibold">{h.resultBy}</p>
+          <p class="aw-form-note mt-1" translate="no">{h.resultNote}</p>
+        </div>
+        <div class="column is-5 has-text-centered">
+          <a class="button is-primary is-medium" href={projectMeta[1].href} target="_blank" rel="noopener">{c.common.viewCode}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section aw-section aw-section-alt">
+    <div class="container">
+      <div class="aw-section-head">
+        <p class="aw-eyebrow mb-2">{h.milestonesEyebrow}</p>
+        <h2 class="title is-2">{h.milestonesTitle}</h2>
+        <p class="subtitle is-6">{h.milestonesSubtitle}</p>
+      </div>
+
+      <div class="columns is-multiline">
+        {
+          h.milestones.map((m) => (
+            <div class="column is-4">
+              <article class="card aw-card">
+                <div class="card-content aw-card-content is-flex is-flex-direction-column">
+                  <p class="aw-blog-meta mb-2">
+                    <span class="aw-tag">{m.tag}</span> {m.when}
+                  </p>
+                  <h3 class="title is-5">{m.title}</h3>
+                  <p set:html={m.text} />
+                </div>
+              </article>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section aw-section">
+    <div class="container">
+      <div class="aw-section-head">
+        <p class="aw-eyebrow mb-2">{h.featuredEyebrow}</p>
+        <h2 class="title is-2">{h.featuredTitle}</h2>
+        <p class="subtitle is-6">{h.featuredSubtitle}</p>
+      </div>
+
+      <div class="columns">
+        {
+          featuredProjects.map((i) => (
+            <div class="column is-4">
+              <ServiceCard {...c.projects.items[i]} tags={projectMeta[i].tags} href={projectMeta[i].href} linkLabel={c.common.viewCode} />
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="has-text-centered mt-6">
+        <a class="button is-medium is-outlined" href={localePath(lang, '/projects/')}>{c.common.allProjects}</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow={h.ctaEyebrow}
+    title={h.ctaTitle}
+    text={h.ctaText}
+    ctaLabel={c.common.downloadResume}
+    ctaHref={site.resume}
+    secondaryLabel={c.common.contactMe}
+    secondaryHref={localePath(lang, '/contact/')}
+  />
+</BaseLayout>

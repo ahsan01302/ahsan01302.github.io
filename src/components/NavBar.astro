@@ -1,0 +1,118 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+import { languages, localePath, otherLang, t, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const c = t(lang);
+const other = otherLang(lang);
+
+const navItems = [
+  { label: c.nav.home, path: '/' },
+  { label: c.nav.experience, path: '/experience/' },
+  { label: c.nav.projects, path: '/projects/' },
+  { label: c.nav.contact, path: '/contact/' },
+];
+---
+
+<header>
+  <nav class="navbar aw-navbar" aria-label={c.nav.main}>
+    <div class="container">
+      <div class="navbar-brand">
+        <a class="navbar-item aw-brand" href={localePath(lang, '/')}>
+          <span class="aw-brand-mark" aria-hidden="true">AN</span>
+          <span>{site.name}</span>
+        </a>
+
+        <button
+          type="button"
+          class="navbar-burger"
+          aria-label={c.nav.menuOpen}
+          data-label-open={c.nav.menuOpen}
+          data-label-close={c.nav.menuClose}
+          aria-expanded="false"
+          aria-controls="main-navbar"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div id="main-navbar" class="navbar-menu">
+        <div class="navbar-end">
+          {
+            navItems.map((item) => (
+              <a
+                class:list={['navbar-item', { 'is-active': item.path === path }]}
+                href={localePath(lang, item.path)}
+                aria-current={item.path === path ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a
+            class="navbar-item aw-lang"
+            href={localePath(other, path)}
+            hreflang={other}
+            lang={other}
+            title={c.nav.switchLang}
+            data-astro-reload
+          >
+            {languages[other].label}
+          </a>
+          <div class="navbar-item">
+            <ThemeToggle lang={lang} />
+          </div>
+          <div class="navbar-item">
+            <a class="button is-primary" href={site.resume} download>{c.nav.resume}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<script>
+  // Bulma ships without JS, so the mobile menu toggle lives here.
+  // Document-level delegation: with <ClientRouter /> the menu DOM is
+  // re-created on every navigation, but this listener keeps working.
+  const closeMenu = () => {
+    const burger = document.querySelector<HTMLElement>('.navbar-burger');
+    const menu = document.getElementById('main-navbar');
+    const wasOpen = burger?.getAttribute('aria-expanded') === 'true';
+    burger?.setAttribute('aria-expanded', 'false');
+    burger?.setAttribute('aria-label', burger.dataset.labelOpen ?? 'Open menu');
+    burger?.classList.remove('is-active');
+    menu?.classList.remove('is-active');
+    if (wasOpen && document.activeElement instanceof HTMLElement) burger?.focus();
+  };
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const burger = target.closest<HTMLElement>('.navbar-burger');
+    if (burger) {
+      const isOpen = burger.getAttribute('aria-expanded') === 'true';
+      const menu = document.getElementById('main-navbar');
+      burger.setAttribute('aria-expanded', String(!isOpen));
+      burger.setAttribute('aria-label', (isOpen ? burger.dataset.labelOpen : burger.dataset.labelClose) ?? '');
+      burger.classList.toggle('is-active', !isOpen);
+      menu?.classList.toggle('is-active', !isOpen);
+      return;
+    }
+
+    if (target.closest('#main-navbar a') || !target.closest('.navbar')) closeMenu();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+</script>

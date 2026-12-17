@@ -1,0 +1,27 @@
+{
+  "name": "ahsan-nadeem-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio of Ahsan Nadeem (English and Arabic). Design based on the Astro Wellness template by Domenico Tenace (MIT).",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "astro dev --force",
+    "build": "astro check && astro build",
+    "check": "astro check",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.4.1",
+    "bulma": "^1.0.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.11",
+    "sass": "^1.106.0",
+    "typescript": "^6.0.3"
+  }
+}

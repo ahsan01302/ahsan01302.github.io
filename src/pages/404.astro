@@ -1,0 +1,17 @@
+---
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n';
+
+const c = t('en');
+const a = t('ar');
+---
+
+<BaseLayout lang="en" path="/404/" title={c.notFound.title} description={c.notFound.description} noindex>
+  <PageHero eyebrow={c.notFound.eyebrow} title={c.notFound.heading} subtitle={c.notFound.text} compact>
+    <div class="buttons is-centered mt-5">
+      <a class="button is-primary is-medium" href="/">{c.notFound.home}</a>
+      <a class="button is-medium is-outlined" href="/ar/" lang="ar" dir="rtl">{a.notFound.home}</a>
+    </div>
+  </PageHero>
+</BaseLayout>

@@ -1,0 +1,114 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Footer from '../components/Footer.astro';
+import NavBar from '../components/NavBar.astro';
+import { site } from '../data/site';
+import { languages, localePath, t, type Lang } from '../i18n';
+import '../assets/styles/main.scss';
+
+interface Props {
+  lang: Lang;
+  /** Language-free path of this page, e.g. '/' or '/projects/'. */
+  path: string;
+  /** Page title; the home page passes the full site title. */
+  title: string;
+  description?: string;
+  schema?: Record<string, unknown>;
+  noindex?: boolean;
+}
+
+const { lang, path, title, description, schema, noindex = false } = Astro.props;
+const c = t(lang);
+const meta = languages[lang];
+const pageTitle = title === c.meta.title ? title : `${title} · ${site.name}`;
+const pageDescription = description ?? c.meta.description;
+const canonical = new URL(localePath(lang, path), Astro.site);
+const alternates = (Object.keys(languages) as Lang[]).map((l) => ({
+  lang: l,
+  href: new URL(localePath(l, path), Astro.site).href,
+}));
+const ogImage = new URL(site.ogImage, Astro.site);
+const fontUrl =
+  'https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
+---
+
+<!doctype html>
+<html lang={lang} dir={meta.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow'} />
+    <meta name="color-scheme" content="dark light" />
+
+    <script is:inline>
+      // Apply the theme before first paint, and again after every client-side
+      // navigation (the router replaces <html> attributes with the new page's).
+      (function () {
+        function apply() {
+          try {
+            var stored = localStorage.getItem('theme');
+            var dark = stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+          } catch (e) {}
+        }
+        apply();
+        if (!window.__themeHook) {
+          window.__themeHook = true;
+          document.addEventListener('astro:after-swap', apply);
+        }
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href={fontUrl} />
+    <link rel="stylesheet" href={fontUrl} media="print" onload="this.setAttribute('media', 'all')" />
+
+    <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      (Object.keys(languages) as Lang[])
+        .filter((l) => l !== lang)
+        .map((l) => <meta property="og:locale:alternate" content={languages[l].ogLocale} />)
+    }
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={c.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={c.meta.ogAlt} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <ClientRouter />
+
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <a class="aw-skip-link" href="#main-content">{c.nav.skip}</a>
+    <NavBar lang={lang} path={path} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>
